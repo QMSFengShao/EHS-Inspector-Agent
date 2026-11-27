@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="ehs-app-id" content="ehs-inspector-agent">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>EHS Inspector Agent｜工业现场智能检查演示</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/offline.css">
+  <script src="/assets/offline_store.js" defer></script>
+  <script src="/assets/offline_zip.js" defer></script>
+</head>
+<body class="view-home">
+  <div class="page-shell ehs-shell">
+    <aside class="ehs-sidebar" aria-label="主导航">
+      <div class="ehs-brand-row"><a class="ehs-brand" href="/" aria-label="EHS Inspector 首页">
+        <span class="ehs-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5 20 6v6c0 5-3.2 8-8 9.5C7.2 20 4 17 4 12V6l8-3.5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
+        <span class="ehs-brand-copy"><span class="ehs-brand-name">EHS <span>Inspector</span></span><span class="ehs-brand-sub">专业安全检查智能体</span></span>
+      </a><button id="sidebarPin" type="button" class="sidebar-pin" aria-pressed="true" title="取消固定侧边栏" aria-label="取消固定侧边栏"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-4 2-3 5-4-1-4 4-1-1 4-4-1-4 5-3z"/><path d="m12 12-7 7"/></svg></button></div>
+      <nav class="ehs-nav" aria-label="工作区域">
+        <a class="ehs-nav-link is-current" aria-current="page" href="/" data-shell-view="home"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>首页</span></a>
+        <a class="ehs-nav-link" href="/#inspect" data-shell-view="inspect"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>拍照分析</span></a>
+        <a class="ehs-nav-link workbench-link" href="/workbench" data-shell-view="tools"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg><span>常用工具</span></a>
+      </nav>
+      <div class="ehs-sidebar-bottom">
+        <button id="connectionPill" class="connection offline" type="button" aria-haspopup="dialog" aria-controls="modelSettingsModal" aria-expanded="false" title="打开模型运行状态" aria-label="打开模型运行状态"><span class="led"></span><span id="connectionText">正在检查 API 配置</span><span class="settings-chevron" aria-hidden="true">⌄</span></button>
+        <button id="settingsBtn" type="button" class="ehs-settings-button" aria-haspopup="dialog" aria-controls="apiSettingsModal" aria-expanded="false" title="打开设置" aria-label="打开设置"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.7 2.8 2.2 1.3 2.8-.8 2 3.5-2 2 .1 2.6 2 2-2 3.5-2.8-.8-2.3 1.3-.7 2.6h-4l-.7-2.6-2.3-1.3-2.8.8-2-3.5 2-2 .1-2.6-2-2 2-3.5 2.8.8 2.2-1.3z" transform="translate(2 1) scale(.83)"/><circle cx="12" cy="12" r="3"/></svg><span>设置</span></button>
+        <span class="ehs-version">v0.5.1</span>
+      </div>
+    </aside>
+
+    <main class="ehs-main">
+      <section id="homeView" class="hero" aria-label="首页">
+        <div class="eyebrow"><span class="eyebrow-line"></span> 工业安全 · 视觉证据分析</div>
+        <h1>从一张现场照片，<br><span>发现值得核实的风险线索。</span></h1>
+        <p>让视觉大模型先自由观察，再按照专业检查规则逐项复查。每一条发现都保留证据描述、局限和人工审核空间。</p>
+        <div class="hero-meta"><span><span class="meta-dot"></span> 场景识别</span><span><span class="meta-dot"></span> 双通道检查</span><span><span class="meta-dot"></span> 人工复核</span></div>
+        <div class="home-actions">
+          <a class="home-primary" href="/#inspect" data-shell-view="inspect">开始拍照分析 <span aria-hidden="true">→</span></a>
+          <a class="home-secondary" href="/workbench">打开常用工具</a>
+        </div>
+      </section>
+
+      <section id="inspectView" class="workspace hidden" aria-label="视觉分析工作台">
+        <div class="input-column">
+          <div class="panel input-panel">
+            <div class="panel-heading"><div><div class="section-index">01 · INPUT</div><h2>选择分析素材</h2></div><span class="mini-caption">每次分析 1 张</span></div>
+            <div id="evidenceChooser" class="evidence-chooser">
+            <div class="segmented" role="tablist" aria-label="选择图片来源">
+              <button id="modeSample" class="segment active" type="button" role="tab" aria-selected="true">预置示例</button>
+              <button id="modeUpload" class="segment" type="button" role="tab" aria-selected="false">参观者上传</button>
+            </div>
+            <div id="sampleArea">
+              <div class="gallery">
+                <button class="sample-tile selected" type="button" data-id="scene-01" aria-pressed="true"><img src="/samples/scene-01" alt="工业车间出入口场景"><span>场景 A <small>出入口</small></span></button>
+                <button class="sample-tile" type="button" data-id="scene-02" aria-pressed="false"><img src="/samples/scene-02" alt="带式输送机现场"><span>场景 B <small>机械设备</small></span></button>
+                <button class="sample-tile" type="button" data-id="scene-03" aria-pressed="false"><img src="/samples/scene-03" alt="配电设备房间"><span>场景 C <small>配电设施</small></span></button>
+              </div>
+              <p class="hint">三张图片均为 AI 生成的教学演示素材，不代表真实企业现场或已确认的隐患。</p>
+            </div>
+            <div id="uploadArea" class="hidden">
+              <label class="drop-zone" id="dropZone" for="uploadInput"><span class="upload-symbol">＋</span><b>点击选择或拖入多张现场照片</b><small>JPG / PNG / WebP · 单张 ≤8 MB · 最多 8 张 · 按顺序分析</small></label>
+              <input id="uploadInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+              <p id="uploadName" class="hint">请仅上传拥有使用权、且获准进行 AI 分析的照片。</p>
+              
+              <div id="batchPanel" class="batch-panel hidden">
+                <div class="batch-header"><b>待分析图片队列</b><span id="batchSummary">0 张图片</span></div>
+                <div id="batchList" class="batch-list" aria-label="批量图片分析状态"></div>
+                <div class="batch-actions">
+                  <button id="resetBatchBtn" class="text-link" type="button">结束本轮（本机历史保留）</button>
+                  <button id="downloadBatchBtn" class="text-link" type="button">下载批次记录</button>
+                </div>
+                <button id="stopQueueBtn" class="text-link hidden" type="button">当前图片结束后停止剩余任务</button>
+              </div>
+              <details id="localEvidenceDetails" class="local-evidence-details">
+                <summary>本机记录与现场备注 <span>可离线使用</span></summary>
+              <div class="offline-notes"><label for="offlineManualNotes"><b>现场人工记录（无需网络，每张照片独立保存）</b></label><textarea id="offlineManualNotes" rows="3" placeholder="记录设备、位置、测量情况与待复查事项；本机自动保存，不触发模型分析。"></textarea></div>
+              <section id="localVault" class="local-vault" aria-label="本地持久化检查记录">
+                <div class="local-vault-header"><b>本机自动保存 · 原图与检查记录</b><small id="storageCount">检查记录初始化中</small></div>
+                <span id="localStoreStatus" class="local-vault-status" role="status">正在初始化本地证据存储…</span>
+                <div id="localStoreError" class="local-vault-error" role="alert"></div>
+                <select id="savedSessionSelect" aria-label="已保存的检查批次"><option value="">读取本机历史记录中…</option></select>
+                <div class="local-vault-buttons">
+                  <button id="restoreSavedBtn" type="button">恢复所选批次</button>
+                  <button id="exportBackupBtn" type="button">预览并导出完整 ZIP（含原图）</button>
+                  <button id="deleteSavedBtn" type="button" class="danger-button">删除所选本机记录</button>
+                  <button id="retryFailedBtn" type="button">人工重新排队中断任务</button>
+                  <button id="persistStorageBtn" type="button">请求浏览器持久存储</button>
+                </div>
+                <p class="local-vault-hint">原始照片及结果仅写入当前设备、当前浏览器配置文件的 IndexedDB，不会为了保存而上传。关闭网页后可恢复；换设备或清理浏览器数据不会自动迁移。数据未额外加密，定期导出 ZIP 并妥善保管。网络中断后不会自动重复调用付费模型。</p>
+              </section>
+              </details>
+            </div>
+            </div><!-- /evidenceChooser -->
+            <div id="offlineNetworkBanner" class="hidden" role="status">当前设备离线：仍可整理现场照片与人工记录。云端分析暂不可用，已保存任务不会自动重试。</div>
+            <div class="active-evidence-header"><b>当前现场照片</b><div class="active-evidence-actions"><button id="changeImageBtn" type="button" class="secondary-button">更换图片</button><button id="reanalyzeQuickBtn" type="button" class="secondary-button">重新分析</button></div></div>
+            <div class="image-frame"><img id="previewImage" src="/samples/scene-01" alt="待分析图片预览"><div class="image-label" id="previewLabel">场景 A · 合成演示素材</div><button id="removePreviewBtn" class="preview-photo-remove hidden" type="button" title="删除当前照片" aria-label="删除当前照片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6M14 10v6"/></svg></button></div>
+            <section class="rag-config rag-compact step1-only" aria-label="本地法规文献 RAG">
+              <label class="rag-inline-toggle" for="ragToggle">
+                <input id="ragToggle" type="checkbox" disabled>
+                <span class="rag-inline-name">启用本地法规库核查 <small id="ragInlineCount">（读取法规库中）</small></span>
+              </label>
+              <details id="ragManualDetails" class="rag-manual-details">
+                <summary><span class="rag-closed-label">手动查阅法规</span><span class="rag-open-label">收起法规查阅</span></summary>
+                <p id="ragStatusText" class="rag-caption">正在检查本机法规目录……</p>
+                <div class="rag-search-row">
+                  <input id="ragQuery" type="search" maxlength="120" placeholder="关键词，如：输送机、防护栏杆、有限空间" autocomplete="off" aria-label="法规引用关键词">
+                  <button id="ragSearchBtn" type="button" class="secondary-button" disabled>本地检索</button>
+                </div>
+                <div id="ragPreview" class="rag-preview" aria-live="polite"></div>
+                <p class="rag-compact-notice">检索条文与历史报告引用仅作核查线索；具体适用性和有效版本需专业人员确认。</p>
+              </details>
+            </section>
+            <div class="step1-consents step1-only">
+              <label id="rightsConfirmRow" class="consent-line hidden"><input id="rightsConfirm" type="checkbox"><span>我确认拥有这组照片的上传与 AI 分析权限</span></label>
+              <label id="remoteConsentRow" class="consent-line remote-consent hidden"><input id="remoteConsent" type="checkbox"><span>我已获授权，同意照片经本站发送至所选云端模型</span></label>
+            </div>
+                        <div class="analyze-actions step1-only">
+              <button id="analyzeBtn" class="primary-button" type="button"><span class="button-icon">✳</span><span id="analyzeBtnLabel">开始视觉分析</span> <span class="button-arrow">↗</span></button>
+              <button id="modelMiniPill" class="model-mini-pill" type="button" aria-haspopup="dialog" aria-controls="modelSettingsModal" title="切换视觉模型">选择模型</button>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="output-column">
+          <div class="panel results-panel">
+            <div class="panel-heading"><div><div class="section-index">02 · ANALYSIS</div><h2>分析结果与核查记录</h2></div><div id="analysisBadge" class="label pending">尚未开始</div></div>
+            <div id="idleState" class="idle-state">
+              <div class="idle-image"><svg viewBox="0 0 160 140" fill="none" width="188" height="168" aria-hidden="true"><rect x="27" y="21" width="106" height="92" rx="12" stroke="#96A5B4" stroke-width="1.5"/><rect x="38" y="32" width="84" height="70" rx="6" stroke="#CDD4DB" stroke-dasharray="4 5"/><path d="M52 81c14-9 21-11 29-4l18-20 16 26" stroke="#86A49C" stroke-width="2.4" stroke-linecap="round"/><circle cx="58" cy="48" r="7" fill="#DDE9E4"/><circle cx="114" cy="102" r="24" fill="#0E756D"/><path d="m104 102 7 7 13-16" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>准备好开始现场检查</h3>
+              <p>选择演示图片，或让参观者上传一张现场照片。接通视觉模型后，系统将依次运行三步分析流程。</p>
+              <div class="workflow-preview"><div><span>01</span>识别场景与设备</div><div><span>02</span>开放式视觉分析</div><div><span>03</span>专业清单引导复查</div></div>
+            </div>
+            <div id="runningState" class="running-state hidden" aria-live="polite">
+              <div class="working-orbit"><div class="orbit-center">AI</div><div class="orbit-ring"></div></div>
+              <h3 id="runningTitle">正在准备分析</h3><p>模型正在处理视觉证据，结果仅用于提出检查候选。</p>
+              <div class="steps"><div class="step" data-step="1"><span class="step-dot">1</span><span>识别场景和设备</span><span class="step-state">未开始</span></div><div class="step" data-step="2"><span class="step-dot">2</span><span>开放式视觉观察</span><span class="step-state">未开始</span></div><div class="step" data-step="3"><span class="step-dot">3</span><span>专业检查清单复查</span><span class="step-state">未开始</span></div></div>
+            </div>
+            <div id="errorState" class="error-state hidden" role="alert"><h3>分析未完成</h3><p id="errorText"></p><button id="retryBtn" class="secondary-button" type="button">重新尝试</button></div>
+            <div id="completeState" class="complete-state hidden">
+              <div class="metrics"><div><b id="metricOpen">0</b><span>开放观察</span></div><div><b id="metricGuided">0</b><span>引导发现</span></div><div><b id="metricChecks">0</b><span>检查项</span></div></div>
+              <div id="partialDiagnostic" class="partial-diagnostic hidden" role="status"></div>
+              <div class="result-section"><div class="result-section-title"><h3>场景识别</h3><span>模型初步识别</span></div><div id="sceneTags" class="tag-list"></div><p id="sceneObjects" class="result-desc"></p></div>
+              <div id="equipmentCatalogSection" class="result-section hidden">
+                <div class="result-section-title"><h3>国家淘汰设备目录候选</h3><span>视觉名称线索 · 非禁用结论</span></div>
+                <div id="equipmentCatalogMatches" class="check-list"></div>
+              </div>
+              <div class="result-section"><div class="result-section-title"><h3>开放式检查风险候选</h3><span>第一条检查通道</span></div><div id="openFindings" class="finding-list"></div></div>
+              <div class="result-section"><div class="result-section-title"><h3>行业法规与专业规则复查候选</h3><span>第二条检查通道</span></div><p id="guidedDisplaySummary" class="guided-display-summary"></p><div id="guidedFindings" class="check-list"></div></div>
+                             <div id="ragResultSection" class="result-section hidden" aria-label="法规检索记录与引用参考">
+                 <div class="result-section-title"><h3>法规检索记录与引用参考</h3><span>源文引用，非合规结论</span></div>
+                 <p id="ragResultSummary" class="rag-caption"></p>
+                 <div id="ragMatches" class="check-list"></div>
+               </div>
+               <div class="legal-note"><span class="legal-icon">⚖</span><div><b>历史检索记录复用引擎尚未接入</b><p>当前支持本次法规检索及引用参考，尚不支持跨次历史检索记录复用。风险候选及法规引用仍需人工核验，不能据此认定违法、合规或设备安全。</p></div></div>
+              <div class="review-field"><div id="manualReviewSummary" class="manual-review-summary" aria-live="polite"></div><label for="reviewNotes">人工复核总审（随结果导出，不上传服务器）</label><textarea id="reviewNotes" rows="3" placeholder="汇总本轮检查的人工复核意见、待处理事项及总体结论……"></textarea></div>
+              <div class="results-actions"><button id="downloadBtn" class="secondary-button" type="button">↓ 下载</button><button id="downloadReviewZipBtn" class="secondary-button hidden" type="button">预览并导出证据 ZIP</button><button id="resetBtn" class="ghost-button" type="button">完成本轮 / 清空结果</button></div><p id="reviewZipStatus" class="review-file-status" role="status"></p>
+            </div>
+          </div>
+          <div class="footer-card"><span class="security-symbol">◆</span><p><b>可靠性边界</b> · 两条视觉通道使用同一个模型，不代表两名独立专家。模型可能漏检或误判；结论应由具名专业人员结合现场证据复核。</p></div>
+        </div>
+      </section>
+      <footer class="footer ehs-footer">原型演示 · 非法定安全评价、检测或合规证明</footer>
+    </main>
+  </div>
+  <div id="accessModal" class="ehs-dialog-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <div class="ehs-dialog-card access-card">
+    <div class="section-index">站点登录</div><h3 id="accessTitle">输入访问口令</h3>
+    <p>验证成功后，同一标签页内刷新或切换功能无需再次输入。口令仅保留在当前浏览器会话。</p>
+    <form id="accessForm">
+      <label for="accessInput">访问口令</label>
+      <input id="accessInput" type="password" autocomplete="off" placeholder="请输入访问口令" required>
+      <button id="accessSubmit" class="ehs-login-button" type="submit">登录</button>
+      <p id="accessError" class="modal-error" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+  <div id="modelSettingsModal" class="modal model-settings-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modelSettingsTitle">
+  <div class="modal-content model-settings-content">
+    <div class="model-settings-scroll">
+    <div class="model-settings-heading"><div><div class="section-index">模型选择</div><h3 id="modelSettingsTitle">视觉模型与运行状态</h3></div><button id="closeModelSettings" type="button" class="model-settings-close" aria-label="关闭模型选择">×</button></div>
+    <p class="model-settings-intro">选择本次分析的模型。API 来源和密钥在侧栏「设置」中管理。</p>
+    <section class="model-selector" aria-label="视觉模型选择">
+      <div id="defaultApiPanel" class="visitor-api-fields">
+                <label for="defaultModel">演示站视觉模型</label>
+                <select id="defaultModel"><option value="">正在加载可用模型</option></select>
+                <small>思考强度：MAX（后台固定）· 模型越强，等待时间和 Token 开销可能越大。</small>
+              </div>
+      <div id="visitorApiPanel" class="visitor-api-fields hidden"><label for="visitorModel">视觉模型 ID</label>
+                <input id="visitorModel" type="text" maxlength="160" spellcheck="false" placeholder="填写支持图片的模型名称" autocomplete="off">
+                <small id="visitorModelHint">请选择模型服务商。</small></div>
+    </section>
+    <div class="connection-panel">
+      <div class="connection-title"><span class="connector-icon">◉</span><b>模型运行状态</b><button id="refreshStatus" type="button" class="text-link">重新检测</button></div>
+      <div class="model-row"><span>视觉模型</span><strong id="modelName">—</strong></div>
+      <div class="model-row"><span>部署方式</span><strong id="deploymentMode">—</strong></div>
+      <p id="modelHelp" class="connection-help">正在检查服务器默认 API 配置</p>
+      <div id="statusCheckResult" class="status-check-result" role="status" aria-live="polite">尚未完成检测。</div>
+    </div>
+    </div>
+  </div>
+</div>
+  <div id="apiSettingsModal" class="modal model-settings-modal hidden" role="dialog" aria-modal="true" aria-labelledby="apiSettingsTitle">
+  <div class="modal-content model-settings-content">
+    <div class="model-settings-scroll">
+    <div class="model-settings-heading"><div><div class="section-index">设置</div><h3 id="apiSettingsTitle">API 设置</h3></div><button id="closeApiSettings" type="button" class="model-settings-close" aria-label="关闭设置">×</button></div>
+    <p class="model-settings-intro">选择模型服务来源；自带 API Key 仅保留在本页内存，分析后自动清空。</p>
+    <section class="model-selector" aria-label="视觉模型 API 来源">
+      <div class="selector-title"><b>视觉模型来源</b><small>服务器默认 / 访客自带 API</small></div>
+      <div class="segmented model-tabs" role="tablist" aria-label="模型提供方式">
+                <button id="providerDefault" class="segment active" type="button" aria-selected="true">使用演示站 API</button>
+                <button id="providerVisitor" class="segment" type="button" aria-selected="false">使用自己的 API</button>
+              </div>
+      <div id="visitorConnectionPanel" class="visitor-api-fields hidden"><label for="visitorProvider">API 服务商</label>
+                <select id="visitorProvider"><option value="">请选择服务商</option></select><label for="visitorApiKey">本次使用的 API Key</label>
+                <input id="visitorApiKey" type="password" maxlength="512" placeholder="仅本次请求使用，不保存" autocomplete="off" spellcheck="false">
+                <p class="api-privacy">API Key 会经过本站后端转发请求，不写入项目数据库；发送后输入框自动清空。请勿在不可信网站输入密钥。</p></div>
+    </section>
+    <div class="api-settings-actions"><button id="goModelSettings" class="secondary-button" type="button">选择视觉模型 →</button><button id="logoutBtn" class="text-link hidden" type="button">退出登录</button></div>
+    </div>
+  </div>
+</div>
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/offline_integration.js" defer></script>
+</body>
+</html>

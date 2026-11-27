@@ -1,0 +1,206 @@
+﻿{
+    "schema_version":  1,
+    "notes":  "仅限权威政府网页；官方网页来源不等于已进行法条有效性和适用性人工核验，严禁自动给出违法结论。",
+    "documents":  [
+                      {
+                          "id":  "safe_prod",
+                          "title":  "中华人民共和国安全生产法",
+                          "category":  "法律",
+                          "issuing_body":  "全国人大常委会",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2021-09-01",
+                          "official_url":  "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_ccdfbf1b0ad247f882cc82512e057c6d.html",
+                          "min_articles":  80
+                      },
+                      {
+                          "id":  "fire_law",
+                          "title":  "中华人民共和国消防法",
+                          "category":  "法律",
+                          "issuing_body":  "全国人大常委会",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2021-04-29",
+                          "official_url":  "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202307/t20230726_3207767.html",
+                          "min_articles":  45
+                      },
+                      {
+                          "id":  "building_law",
+                          "title":  "中华人民共和国建筑法",
+                          "category":  "法律",
+                          "issuing_body":  "全国人大常委会",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2019-04-23",
+                          "official_url":  "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_2d49caf1d8b94ec692a02ff3b7cd545d.html",
+                          "min_articles":  60
+                      },
+                      {
+                          "id":  "earthquake_law",
+                          "title":  "中华人民共和国防震减灾法",
+                          "category":  "法律",
+                          "issuing_body":  "全国人大常委会",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2009-05-01",
+                          "official_url":  "https://www.fmx.gov.cn/content/2026/789409.html",
+                          "min_articles":  65
+                      },
+                      {
+                          "id":  "labor_law",
+                          "title":  "中华人民共和国劳动法",
+                          "category":  "法律",
+                          "issuing_body":  "全国人大常委会",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2018-12-29",
+                          "official_url":  "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html",
+                          "min_articles":  70
+                      },
+                      {
+                          "id":  "hazchem_law",
+                          "title":  "中华人民共和国危险化学品安全法",
+                          "category":  "法律",
+                          "issuing_body":  "全国人大常委会",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2026-05-01",
+                          "official_url":  "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_4e160e51cc134696a183a5f531f097e5.html",
+                          "min_articles":  100
+                      },
+                      {
+                          "id":  "special_equip_law",
+                          "title":  "中华人民共和国特种设备安全法",
+                          "category":  "法律",
+                          "issuing_body":  "全国人大常委会",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2014-01-01",
+                          "official_url":  "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html",
+                          "min_articles":  70
+                      },
+                      {
+                          "id":  "special_equip_reg",
+                          "title":  "特种设备安全监察条例",
+                          "category":  "行政法规",
+                          "issuing_body":  "国务院",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2009-05-01",
+                          "official_url":  "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_39ccf49cb9924eb9a4c496d050f027cd.html",
+                          "min_articles":  65
+                      },
+                      {
+                          "id":  "accident_report_reg",
+                          "title":  "生产安全事故报告和调查处理条例",
+                          "category":  "行政法规",
+                          "issuing_body":  "国务院",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2007-06-01",
+                          "official_url":  "https://www.miit.gov.cn/jgsj/aqs/zcfgbz/art/2020/art_4517b92066bd4e3a90bf506c4f38c6b4.html",
+                          "min_articles":  25
+                      },
+                      {
+                          "id":  "building_safety_reg",
+                          "title":  "建设工程安全生产管理条例",
+                          "category":  "行政法规",
+                          "issuing_body":  "国务院",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2004-02-01",
+                          "official_url":  "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zcfg/fg/202607/t20260722_4777448.html",
+                          "min_articles":  40
+                      },
+                      {
+                          "id":  "injury_reg",
+                          "title":  "工伤保险条例",
+                          "category":  "行政法规",
+                          "issuing_body":  "国务院",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2011-01-01",
+                          "official_url":  "https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/202001/t20200108_675710.html",
+                          "min_articles":  40
+                      },
+                      {
+                          "id":  "emergency_reg",
+                          "title":  "生产安全事故应急条例",
+                          "category":  "行政法规",
+                          "issuing_body":  "国务院",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2019-04-01",
+                          "official_url":  "https://www.mem.gov.cn/fw/flfgbz/fg/201903/t20190301_375884.shtml",
+                          "min_articles":  20
+                      },
+                      {
+                          "id":  "shanxi_safety",
+                          "title":  "山西省安全生产条例",
+                          "category":  "地方性法规",
+                          "issuing_body":  "山西省人大常委会",
+                          "jurisdiction":  "山西",
+                          "effective_from":  "2023-03-01",
+                          "official_url":  "https://zrzyt.shanxi.gov.cn/ztzx/aqsczl/zzgd/202407/t20240723_9615037.shtml",
+                          "min_articles":  30
+                      },
+                      {
+                          "id":  "project_threes",
+                          "title":  "建设项目安全设施“三同时”监督管理办法",
+                          "category":  "部门规章",
+                          "issuing_body":  "应急管理部（原安监总局）",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2015-05-01",
+                          "official_url":  "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/201102/t20110201_405595.shtml",
+                          "min_articles":  20
+                      },
+                      {
+                          "id":  "staff_training",
+                          "title":  "生产经营单位安全培训规定",
+                          "category":  "部门规章",
+                          "issuing_body":  "应急管理部（原安监总局）",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2015-07-01",
+                          "official_url":  "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/200601/t20060117_405583.shtml",
+                          "min_articles":  20
+                      },
+                      {
+                          "id":  "emergency_plan",
+                          "title":  "生产安全事故应急预案管理办法",
+                          "category":  "部门规章",
+                          "issuing_body":  "应急管理部",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2019-09-01",
+                          "official_url":  "https://www.mem.gov.cn/gk/tzgg/bl/201907/t20190718_321228.shtml",
+                          "min_articles":  30
+                      },
+                      {
+                          "id":  "hazard_investigation",
+                          "title":  "安全生产事故隐患排查治理暂行规定",
+                          "category":  "部门规章",
+                          "issuing_body":  "应急管理部（原安监总局）",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2008-02-01",
+                          "official_url":  "https://www.mem.gov.cn/gk/gwgg/agwzlfl/zjl_01/200801/t20080110_233738.shtml",
+                          "min_articles":  20
+                      },
+                      {
+                          "id":  "major_hazard_trade",
+                          "title":  "工贸企业重大事故隐患判定标准",
+                          "category":  "部门规章",
+                          "issuing_body":  "应急管理部",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2023-05-15",
+                          "official_url":  "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202305/t20230523_451578.shtml",
+                          "min_articles":  15
+                      },
+                      {
+                          "id":  "confined_trade",
+                          "title":  "工贸企业有限空间作业安全规定",
+                          "category":  "部门规章",
+                          "issuing_body":  "应急管理部",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2024-01-01",
+                          "official_url":  "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202312/t20231208_471426.shtml",
+                          "min_articles":  15
+                      },
+                      {
+                          "id":  "special_worker_training",
+                          "title":  "特种作业人员安全技术培训考核管理规定",
+                          "category":  "部门规章",
+                          "issuing_body":  "应急管理部",
+                          "jurisdiction":  "全国",
+                          "effective_from":  "2026-06-01",
+                          "official_url":  "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202512/t20251219_589223.shtml",
+                          "min_articles":  30
+                      }
+                  ]
+}

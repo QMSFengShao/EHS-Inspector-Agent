@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "source_scope": "应急管理部危化品工艺设备淘汰目录（第一、第二批）",
+  "sources": [
+    {
+      "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "published_at": "2020-11-02"
+    },
+    {
+      "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202403/t20240312_481073.shtml",
+      "published_at": "2024-03-12"
+    },
+    {
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202312/t20231229_1362999_ext.html",
+      "published_at": "2023-12-29",
+      "note": "2024产业结构目录仅登记链接，422项淘汰类未全文结构化，因此不能声称全部覆盖"
+    }
+  ],
+  "entries": [
+    {
+      "id": "2020-TECH-1",
+      "kind": "工艺",
+      "name": "采用氨冷冻盐水的氯气液化工艺",
+      "catalog_status": "限制",
+      "scope": "两年内改造完毕",
+      "aliases": [
+        "氨冷冻盐水",
+        "氯气液化"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-TECH-2",
+      "kind": "工艺",
+      "name": "用火直接加热的涂料用树脂生产工艺",
+      "catalog_status": "禁止",
+      "scope": "未列特殊排除条件；应核实当期现行目录",
+      "aliases": [
+        "涂料用树脂",
+        "直接加热"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-TECH-3",
+      "kind": "工艺",
+      "name": "常压固定床间歇煤气化工艺",
+      "catalog_status": "限制",
+      "scope": "新、扩建项目禁止采用",
+      "aliases": [
+        "常压固定床间歇煤气化"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-TECH-4",
+      "kind": "工艺",
+      "name": "常压中和法硝酸铵生产工艺",
+      "catalog_status": "禁止",
+      "scope": "三聚氰胺尾气综合利用项目除外",
+      "aliases": [
+        "常压中和法硝酸铵"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-EQ-1",
+      "kind": "设备",
+      "name": "敞开式离心机",
+      "catalog_status": "限制",
+      "scope": "涉及易燃、有毒物料禁用",
+      "aliases": [
+        "敞开式离心机",
+        "开放式离心机"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-EQ-2",
+      "kind": "设备",
+      "name": "多节钟罩的氯乙烯气柜",
+      "catalog_status": "限制",
+      "scope": "新、扩建项目禁止，现有多节气柜按单节气柜改造运行",
+      "aliases": [
+        "多节钟罩",
+        "氯乙烯气柜"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-EQ-3",
+      "kind": "设备",
+      "name": "煤制甲醇装置气体净化工序三元换热器",
+      "catalog_status": "禁止",
+      "scope": "适用煤制甲醇装置气体净化工序",
+      "aliases": [
+        "三元换热器"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-EQ-4",
+      "kind": "设备",
+      "name": "未设置密闭及自动吸收系统的液氯储存仓库",
+      "catalog_status": "限制",
+      "scope": "一年内改造完毕",
+      "aliases": [
+        "液氯储存仓库"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-EQ-5",
+      "kind": "设备",
+      "name": "采用明火高温加热方式生产石油制品的釜式蒸馏装置",
+      "catalog_status": "禁止",
+      "scope": "限所述生产工艺和设备用途",
+      "aliases": [
+        "釜式蒸馏装置"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-EQ-6",
+      "kind": "设备",
+      "name": "开放式（又称敞开式）、内燃式（又称半密闭式或半开放式）电石炉",
+      "catalog_status": "禁止",
+      "scope": "限指定炉型及工艺",
+      "aliases": [
+        "敞开式电石炉",
+        "开放式电石炉",
+        "内燃式电石炉"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-EQ-7",
+      "kind": "设备",
+      "name": "无火焰监测和熄火保护系统的燃气加热炉、导热油炉",
+      "catalog_status": "限制",
+      "scope": "一年内改造完毕；科研实验用炉不受限制",
+      "aliases": [
+        "无火焰监测",
+        "无熄火保护",
+        "导热油炉"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2020-EQ-8",
+      "kind": "设备",
+      "name": "液化烃、液氯、液氨管道用软管",
+      "catalog_status": "禁止",
+      "scope": "码头使用的金属软管和电子级产品使用的软管除外",
+      "aliases": [
+        "液氯管道用软管",
+        "液氨管道用软管",
+        "液化烃软管"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374358.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第一批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2024-1",
+      "kind": "工艺",
+      "name": "酸碱交替的固定床过氧化氢生产工艺",
+      "catalog_status": "禁止",
+      "scope": "新（扩）建禁用，现有项目五年内改造完毕",
+      "aliases": [
+        "固定床过氧化氢",
+        "酸碱交替"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202403/t20240312_481073.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第二批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2024-2",
+      "kind": "工艺",
+      "name": "有机硅浆渣人工扒渣卸料技术和敞开式浆渣水解技术",
+      "catalog_status": "禁止",
+      "scope": "新（扩）建禁用，现有项目二年内改造完毕",
+      "aliases": [
+        "有机硅浆渣人工扒渣",
+        "敞开式浆渣水解"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202403/t20240312_481073.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第二批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2024-3",
+      "kind": "工艺",
+      "name": "间歇碳化法碳酸锶、碳酸钡生产工艺（使用硫化氢湿式气柜的）",
+      "catalog_status": "禁止",
+      "scope": "新（扩）建禁用；在役项目一年或二年改造要求",
+      "aliases": [
+        "硫化氢湿式气柜",
+        "间歇碳化法"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202403/t20240312_481073.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第二批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2024-4",
+      "kind": "工艺",
+      "name": "间歇或半间歇釜式硝化工艺",
+      "catalog_status": "限制",
+      "scope": "涉及目录所列27种化学品的禁用及两年改造条件",
+      "aliases": [
+        "间歇釜式硝化",
+        "半间歇釜式硝化"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202403/t20240312_481073.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第二批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2024-5",
+      "kind": "设备",
+      "name": "无冷却措施的内注导热油式电加热反应釜（油浴反应釜、油浴锅）",
+      "catalog_status": "限制",
+      "scope": "涉及重点监管危险化工工艺的反应釜禁用；在役设备一年内更换完毕",
+      "aliases": [
+        "油浴反应釜",
+        "油浴锅",
+        "内注导热油式电加热反应釜"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202403/t20240312_481073.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第二批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2024-6",
+      "kind": "设备",
+      "name": "油库的内浮顶储罐采用浅盘式或敞口隔舱式内浮顶",
+      "catalog_status": "禁止",
+      "scope": "取得危险化学品经营许可证的油库禁用；在役设备二年内改造完毕",
+      "aliases": [
+        "浅盘式内浮顶",
+        "敞口隔舱式内浮顶"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202403/t20240312_481073.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第二批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    },
+    {
+      "id": "2024-7",
+      "kind": "设备",
+      "name": "单端面机械密封离心泵和填料密封离心泵（液下泵除外）",
+      "catalog_status": "禁止",
+      "scope": "甲A类、极度危害、高度危害及操作温度超过自燃点的危险化学品禁用；在役设备三年内更换完毕；液下泵除外",
+      "aliases": [
+        "单端面机械密封离心泵",
+        "填料密封离心泵"
+      ],
+      "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202403/t20240312_481073.shtml",
+      "source_title": "淘汰落后危险化学品安全生产工艺技术设备目录（第二批）",
+      "review_state": "OFFICIAL_CATALOG_TRANSCRIBED_PENDING_ITEM_RECHECK"
+    }
+  ]
+}

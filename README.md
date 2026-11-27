@@ -1,99 +1,78 @@
 # EHS Inspector Agent
 
-**From industrial inspection evidence to reviewable findings and structured professional reports.**
+**Industrial safety inspection evidence → reviewable risk candidates → professional reports.**
 
-[中文说明](README.zh-CN.md) · [Product walkthrough](https://drive.google.com/file/d/1H5dWln2nD0Caji--cDoEHiUBnnIOZEYX/view) · [Standalone portfolio demo](https://drive.google.com/file/d/1RSUhDH3H2mGsPP3do8P7rzF2AdvYlkFm/view)
+[中文说明](README.zh-CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Limitations and test scope](docs/PUBLIC_SOURCE_SCOPE.md)
 
-## Overview
-
-EHS Inspector Agent is an independently developed, domain-specific AI prototype for environmental, health and safety inspection. It combines visual evidence, professional checklists, regulatory retrieval, selected deterministic engineering rules, human review, and DOCX reporting.
-
-The project began with a simple question: could a safety practitioner photograph a site and use AI to identify hazards? Working with actual inspection documents revealed a larger problem. Images alone cannot establish every equipment parameter, applicable rule, or inspection conclusion. The practitioner needs a traceable relationship between evidence, model suggestions, applicable requirements and reviewed findings.
-
-The design treats AI analysis as one step in a professional workflow, rather than the final authority.
-
-## Workflow
+A domain-specific AI prototype motivated by inspection practice. Open-ended visual
+analysis can miss required inspection items. This project separates scene
+recognition, open-ended hazard discovery, checklist-guided analysis, reference
+retrieval, deterministic prechecks and human review. It is not a substitute
+for qualified professional judgment.
 
 ```mermaid
-flowchart TD
-    A["Site photographs / existing inspection DOCX"] --> B["Evidence and inspection items"]
-    B --> C["Scene understanding"]
-    C --> D["Open-ended hazard identification"]
-    D --> E["Checklist-guided analysis"]
-    R["Regulatory retrieval / citation checks"] --> E
-    E --> F["Risk candidates and supporting evidence"]
-    P["Selected deterministic rules / engineering calculations"] --> F
-    F --> H["Human review and correction"]
-    H --> W["Reviewed original-document write-back (CLI)"]
-    F --> G["Professional draft generation (Web)"]
-    W --> O["DOCX artifact inspection"]
-    G --> O
+flowchart LR
+    A[Evidence] --> S[Scene]
+    S --> O[Open candidates]
+    S --> G[Checklist-guided review]
+    R[Reference retrieval] --> G
+    O --> H[Human review]
+    G --> H
+    P[Selected deterministic prechecks] --> H
+    H --> D[Web draft / CLI DOCX write-back]
 ```
 
-*Conceptual workflow across prototype components. Web draft generation and reviewed original-document write-back are distinct paths.*
+## Read the implementation
 
-| Component | Responsibility |
+| Component | Source |
 | --- | --- |
-| Evidence intake | Extract inspection items and embedded photographs; associate findings with source material. |
-| Multi-stage analysis | Scene → open → guided analysis makes professional checklist priorities explicit. |
-| Regulatory references | Retrieve relevant passages and check citation identifiers; distinguish retrieval from applicability. |
-| Engineering rules | Apply selected deterministic checks and calculations using defined inputs. |
-| Human review | Inspect, correct and confirm candidates while preserving human-entered text. |
-| Document processing | Generate professional drafts or write reviewed findings into supported original DOCX structures. |
+| Staged Web analysis, model adapter, partial failures | [inference.py](demo_server/inference.py), [app.py](demo_server/app.py), [upstream_retry.py](demo_server/upstream_retry.py) |
+| Checklist selection and constrained outputs | [checklist.py](ehs_harness/checklist.py), [agent.py](ehs_harness/agent.py) |
+| Citation binding and legal assertion filtering | [rag_citations.py](demo_server/rag_citations.py), [legal_corpus.py](demo_server/legal_corpus.py), [law_rag.py](demo_server/law_rag.py) |
+| Selected engineering rules | [inspection_hard_rules.py](ehs_harness/inspection_hard_rules.py), [engineering_precheck.py](demo_server/engineering_precheck.py), [equipment_screen.py](demo_server/equipment_screen.py) |
+| Evidence, review and original-document write-back (CLI) | [core.py](ehs_harness/core.py), [cli.py](ehs_harness/cli.py) |
+| Browser evidence store and report generation | [app.js](demo_server/static/app.js), [offline_store.js](demo_server/static/offline_store.js), [offline_zip.js](demo_server/static/offline_zip.js) |
+| Reproducible regression tests | [guardrail tests](tests/test_audit_repair_r20.py), [DOCX tests](tests/test_harness.py), [agent tests](tests/test_agent_v02.py) |
 
-## Engineering decisions
+## Quickstart
 
-### 1. Guide the model with the inspection checklist
+Python 3.13 on Windows was used for the public-source verification. Use a fresh
+virtual environment. No model API key is needed for the tests.
 
-A single open-ended visual analysis can overlook inspection items. Searching regulations only for hazards already identified cannot reliably recover something the model never considered. I specified a staged workflow that revisits the evidence using professional inspection items. This increases calls and latency but makes inspection priorities explicit.
+```sh
+python -m venv .venv
+# Activate the environment for your OS, then:
+python -m pip install -r requirements-test.txt
+python -m pytest -q
+```
 
-### 2. Separate retrieval, rules and judgment
+Tests generate synthetic DOCX fixtures and use deterministic/mock model responses
+and local HTTP endpoints. The public test configuration isolates private local
+state and rejects non-loopback socket connections. See the test source for
+assertions about citation bounds, review gates, unchanged source hashes and
+preserved OOXML parts.
 
-Finding a regulation is not the same as deciding whether it applies. Industry, equipment, date, process and measurements can change the answer. The design uses retrieval for references, deterministic code for selected calculations, and model reasoning for interpretation and missing-information prompts. A future standard can be referenced for a specified purpose without presenting it as currently mandatory.
+Launch the Web interface with `python run_demo.py --host 127.0.0.1 --port 8765`.
+Open http://127.0.0.1:8765. Model calls require an explicitly configured provider
+and consent. The source release includes three synthetic example images, not a
+live model or private legal database. Use `python -m ehs_harness --help` for the
+separate CLI document workflow. Web-generated drafts and CLI write-back are
+distinct paths.
 
-### 3. Preserve evidence and existing documents
+## Scope and contribution
 
-An actual inspection document motivated the original-document workflow. Rather than replacing the existing form with a generic report, the application associates inspection items, evidence and review decisions and writes results into intended cells. Document integrity is part of acceptance, not just HTTP success.
+I defined the domain problem, product workflow and acceptance criteria, directed
+AI coding agents, and participated in iterative testing and review. AI coding
+agents implemented substantial portions of the software and engineering audits.
 
-## Engineering validation
+This is a sanitized source snapshot of the real v0.5.1 r20 project, not a rewritten
+portfolio mockup. The published tests do not establish field detection accuracy,
+legal applicability, or fitness for unsupervised use. Review-to-evidence version
+binding and heterogeneous DOCX table mapping remain known limitations. Private
+inspection records, operator credentials, local legal indexes, unpublished
+training material and internal audit artifacts are excluded.
 
-**27 November 2026 · v0.5.1 / r20 · Focused independent review**
-
-Tests used isolated execution, synthetic inspection documents, deterministic model responses, actual local HTTP calls and generated DOCX files. Results apply to the tested paths.
-
-| Engineering challenge | Validation | Observed result |
-| --- | --- | --- |
-| Unsupported legal assertions | Replay identical English and Chinese synthetic responses through archived pre-r20 and current inference modules with RAG disabled. | Two assertion cases changed from failing to passing. Two cautious controls remained intact. |
-| Reviewed DOCX write-back | Perform named review and export a seven-column fixture; inspect the actual document and package. | Correct conclusion cell; photograph and remarks retained; source hash unchanged; 17 supporting OOXML parts byte-identical. |
-| Evidence and review | Exercise missing review information, changed source files and repeated analysis. | Tested unreviewed export, unnamed review and changed source document rejected; human text retained during rerun. |
-| Rule and reference constraints | Exercise selected citation, date, applicability and numeric-rule contracts. | Verified working constraints and identified concrete follow-up gaps. |
-
-The review also reproduced failures involving heterogeneous table layouts and earlier approvals after evidence or candidate changes. These are explicit repair and regression targets. A successful export is not sufficient: the artifact must match the intended business record.
-
-## Technology
-
-- **Application:** Python, FastAPI, browser interface and CLI inspection workflow
-- **AI:** visual-language model APIs, explicit staged orchestration, structured candidates and RAG
-- **Domain logic:** inspection checklists, selected hard rules, equipment screening and engineering prechecks
-- **Documents:** DOCX/OOXML extraction, embedded media relationships, review records and table write-back
-- **Engineering:** AI coding agents, specifications, isolated regression tests, artifact inspection and SHA-256 verification
-
-SafeNote is a separate companion Android prototype for field capture and preliminary review, with Flutter UI, local media retention and bundled offline speech recognition.
-
-## Development approach
-
-I initiate and direct the project, define domain requirements and acceptance criteria, coordinate AI coding agents, review their outputs and prioritize fixes using reproducible evidence. As complexity grew, I organized an architecture audit before choosing whether to introduce a larger framework. The goal is inspectable behavior and reliable business artifacts.
-
-## Try the demo
-
-1. Watch the [product walkthrough](https://drive.google.com/file/d/1H5dWln2nD0Caji--cDoEHiUBnnIOZEYX/view).
-2. Download and extract the [standalone portfolio demo](https://drive.google.com/file/d/1RSUhDH3H2mGsPP3do8P7rzF2AdvYlkFm/view).
-3. Follow the included setup instructions. The demo uses synthetic case replay.
-
-## Current focus
-
-Evidence-to-review version binding, robust table mapping, regulatory provenance and applicability, and evaluation with representative industrial samples.
-
-This repository is a public portfolio for a working prototype, not an open-source distribution of the full application. Private industrial records, credentials and internal engineering evidence are not published here. Professional findings require qualified review.
+Source is published for engineering review; no additional open-source license
+is granted by this release.
 
 **Author:** Lingfeng Zhao

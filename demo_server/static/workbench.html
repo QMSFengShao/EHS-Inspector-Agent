@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>EHS 工程核算与规范文书工作台 · v0.5.1</title>
+<link rel="stylesheet" href="/assets/workbench.css">
+<link rel="stylesheet" href="/assets/offline.css">
+<script src="/assets/offline_zip.js" defer></script>
+<script src="/assets/workbench.js" defer></script>
+</head>
+<body>
+<div class="page ehs-shell ehs-workbench">
+<aside class="ehs-sidebar" aria-label="主导航">
+      <div class="ehs-brand-row"><a class="ehs-brand" href="/" aria-label="EHS Inspector 首页">
+        <span class="ehs-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5 20 6v6c0 5-3.2 8-8 9.5C7.2 20 4 17 4 12V6l8-3.5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
+        <span class="ehs-brand-copy"><span class="ehs-brand-name">EHS <span>Inspector</span></span><span class="ehs-brand-sub">专业安全检查智能体</span></span>
+      </a><button id="sidebarPin" type="button" class="sidebar-pin" aria-pressed="true" title="取消固定侧边栏" aria-label="取消固定侧边栏"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-4 2-3 5-4-1-4 4-1-1 4-4-1-4 5-3z"/><path d="m12 12-7 7"/></svg></button></div>
+      <nav class="ehs-nav" aria-label="工作区域">
+        <a class="ehs-nav-link" href="/" data-shell-view="home"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>首页</span></a>
+        <a class="ehs-nav-link" href="/#inspect" data-shell-view="inspect"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>拍照分析</span></a>
+        <a class="ehs-nav-link workbench-link is-current" aria-current="page" href="/workbench" data-shell-view="tools"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg><span>常用工具</span></a>
+      </nav>
+      <div class="ehs-sidebar-bottom">
+        <button id="connectionPill" class="connection offline" type="button" aria-haspopup="dialog" aria-controls="modelSettingsModal" aria-expanded="false" title="打开模型运行状态" aria-label="打开模型运行状态"><span class="led"></span><span id="connectionText">正在检查 API 配置</span><span class="settings-chevron" aria-hidden="true">⌄</span></button>
+        <a id="settingsBtn" class="ehs-settings-button" href="/?settings=1" title="打开设置" aria-label="打开设置"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.7 2.8 2.2 1.3 2.8-.8 2 3.5-2 2 .1 2.6 2 2-2 3.5-2.8-.8-2.3 1.3-.7 2.6h-4l-.7-2.6-2.3-1.3-2.8.8-2-3.5 2-2 .1-2.6-2-2 2-3.5 2.8.8 2.2-1.3z" transform="translate(2 1) scale(.83)"/><circle cx="12" cy="12" r="3"/></svg><span>设置</span></a>
+        <span class="ehs-version">v0.5.1</span>
+      </div>
+    </aside>
+<div class="ehs-main">
+<main>
+  <div class="intro">
+   <h1>工程参数预核算 · 淘汰设备线索 · 规范文书</h1>
+   <p>全部资料在本机网页与后端内存中处理，无需调用外部AI模型。所有计算都是预检辅助，<strong>不会自动批准消防间距减距或签发法律结论。</strong></p>
+  </div>
+  <div class="tabs"><a href="#spacing">01 工程验算</a><a href="#equipment">02 禁用设备筛查</a><a href="#documents">03 结构化撰写</a></div>
+<section id="spacing" class="panel">
+  <h2><span class="index">01</span> 建筑防火间距预核算</h2>
+  <p class="hint">不同建筑组合、危险性类别和防火条件对应不同条款；无核实数值时不得自行套10米。能计算的值是<strong>实测－适用最小距离</strong>，不是凭照片推算的综合安全分。</p>
+  <form id="spacingForm">
+   <div class="fields three">
+    <label>企业名称<input name="factory_name" maxlength="120" placeholder="企业名称" required></label>
+    <label>检查日期<input name="inspection_date" type="date" required></label>
+    <label>条款核算场景
+      <select name="scenario" id="scenario">
+        <option value="manual_verified_rule">其他建筑组合（由专业人员核实规则）</option>
+        <option value="a_factory_crowded">甲类厂房 → 人员密集场所（3.2.1）</option>
+        <option value="a_factory_open_flame">甲类厂房 → 明火或散发火花地点（3.2.1）</option>
+      </select>
+    </label>
+   </div>
+   <div class="buildings">
+     <fieldset><legend>建筑 A（主要厂房）</legend>
+       <div class="fields two">
+         <label>名称<input name="a_name" required placeholder="如：破碎车间"></label>
+         <label>使用性质<input name="a_use" required placeholder="如：粗加工生产"></label>
+         <label>长度（米）<input name="a_length" type="number" min="0.001" step="any" required></label>
+         <label>宽度（米）<input name="a_width" type="number" min="0.001" step="any" required></label>
+         <label>高度（米）<input name="a_height" type="number" min="0.001" step="any" required></label>
+         <label>火灾危险性类别<select name="a_class"><option>甲</option><option>乙</option><option>丙</option><option>丁</option><option selected>戊</option></select></label>
+         <label>耐火等级<select name="a_grade"><option>一级</option><option selected>二级</option><option>三级</option><option>四级</option></select></label>
+         <label>外墙与开口条件<input name="a_wall" placeholder="有/无防火墙、洞口等"></label>
+       </div>
+     </fieldset>
+     <fieldset><legend>建筑或邻近场所 B</legend>
+       <div class="fields two">
+         <label>名称<input name="b_name" required placeholder="如：办公楼"></label>
+         <label>使用性质<input name="b_use" required placeholder="办公、仓储、厂房等"></label>
+         <label>长度（米）<input name="b_length" type="number" min="0.001" step="any" required></label>
+         <label>宽度（米）<input name="b_width" type="number" min="0.001" step="any" required></label>
+         <label>高度（米）<input name="b_height" type="number" min="0.001" step="any" required></label>
+         <label>火灾危险性类别（需核实）<select name="b_class"><option>甲</option><option>乙</option><option>丙</option><option>丁</option><option selected>戊</option></select></label>
+         <label>耐火等级<select name="b_grade"><option>一级</option><option selected>二级</option><option>三级</option><option>四级</option></select></label>
+         <label>外墙与开口条件<input name="b_wall" placeholder="防火墙、洞口等"></label>
+       </div>
+     </fieldset>
+   </div>
+   <div class="fields three">
+     <label>相邻场所属性<input name="neighbor_type" placeholder="须与选定条款一致" required></label>
+     <label>实测防火间距（米）<input name="measured_distance_m" type="number" min="0" step="any" required></label>
+     <label>测量记录来源<input name="measurement_source" placeholder="测量记录编号/总平面图号"></label>
+   </div>
+   <label>证据编号（逗号分隔）<input name="evidence_refs" maxlength="500" placeholder="如：S01-P002，DESIGN-01"></label>
+   <details open id="manualRule">
+     <summary>其他建筑组合：录入专业人员核验的基准条款</summary>
+     <div class="fields three">
+       <label>核验基准最小间距（米）<input name="min_distance_m" type="number" min="0" step="any" placeholder="无资料就留空"></label>
+       <label>标准编号<input name="standard" placeholder="现行规范编号"></label>
+       <label>适用条号<input name="clause" placeholder="第几条/表几"></label>
+       <label>政府发布/官方来源链接<input name="official_source_url" type="url" placeholder="https://..."></label>
+       <label>审查人员<input name="reviewer" placeholder="具名设计/审核人"></label>
+       <label>审核日期<input name="review_date" type="date"></label>
+     </div>
+     <label class="tick"><input type="checkbox" name="reviewed_by_qualified_person"> 确认以上规则及建筑类别已由具资格的专业人员核对（仍需人工签批）</label>
+   </details>
+   <details id="reduction">
+     <summary>申请有条件减距（仅当标准明确允许且措施可核验）</summary>
+     <label class="tick"><input type="checkbox" name="proposed"> 本案申请采用有明确条款的条件性减距</label>
+     <div class="fields three">
+       <label>拟采用的最低间距（米）<input name="alternative_min_distance_m" type="number" min="0" step="any"></label>
+       <label>减距条款标准<input name="reduction_standard"></label>
+       <label>减距条号<input name="reduction_clause"></label>
+       <label>官方来源<input name="reduction_url" type="url"></label>
+       <label>复核人员<input name="reduction_reviewer"></label>
+       <label>复核日期<input name="reduction_review_date" type="date"></label>
+     </div>
+     <label class="tick"><input type="checkbox" name="reduction_reviewed"> 已核对减距条款和适用场景</label>
+     <label class="tick"><input type="checkbox" name="all_conditions_evidenced"> 所有附加构造/防火条件均已取得证据并核验</label>
+   </details>
+   <div class="actions"><button type="submit" class="primary">计算并生成检查表行</button><button type="button" id="spacingToDoc" class="secondary" disabled>加入文书资料</button></div>
+  </form>
+  <div id="spacingResult" aria-live="polite"></div>
+</section>
+
+<section id="equipment" class="panel">
+  <h2><span class="index">02</span> 国家淘汰／限制设备及工艺筛查</h2>
+  <p class="hint">当前初批收录应急管理部2020、2024两批危化品目录共19条；未覆盖《产业结构调整指导目录》全部淘汰项及其他行业目录。机器“年限久”不等于国家禁用；应以型号、使用工艺、物料和限制范围核对。</p>
+  <form id="equipmentForm">
+    <div class="fields three">
+      <label>设备或工艺名称<input name="equipment_name" placeholder="设备铭牌或工艺名称" required></label>
+      <label>型号<input name="model" placeholder="型号、制造商等"></label>
+      <label>检查日期<input name="inspection_date" type="date" required></label>
+      <label>使用工艺<input name="process" placeholder="生产工艺/设备所在系统"></label>
+      <label>接触物料<input name="material" placeholder="如有易燃或有毒物料须注明"></label>
+      <label>补充条件<input name="notes" placeholder="安全附件、例外情形、在役或新扩建"></label>
+    </div>
+    <label class="tick"><input type="checkbox" name="asset_identity_verified"> 已核实铭牌和设备型号</label>
+    <label class="tick"><input type="checkbox" name="catalog_scope_verified"> 已核实目录要求的适用范围与使用状态</label>
+    <label class="tick"><input type="checkbox" name="official_item_reviewed"> 已核对官方目录相应条目和日期</label>
+    <div class="actions"><button class="primary">筛查可能命中的禁用／淘汰目录</button><button type="button" id="equipmentToDoc" class="secondary" disabled>加入文书资料</button></div>
+  </form>
+  <div id="equipmentResult" aria-live="polite"></div>
+</section>
+
+<section id="documents" class="panel">
+  <h2><span class="index">03</span> 结构化撰写与Word导出</h2>
+  <p class="hint">分普通工业现场预检和危化品建设项目专篇资料整理两种模式。第二种参照<strong>AQ 3066—2025</strong>的章节和规范性格式要求，仅用于资料组织草稿；正式安全设施设计专篇须由具备相应资质的设计单位依法编制并审核签署。</p>
+  <form id="documentsForm">
+   <div class="fields three">
+     <label>文书类型
+       <select name="template">
+        <option value="generic_site_precheck">工业企业现场预检查资料草稿</option>
+        <option value="aq3066_design_data">危化品建设项目安全设施设计专篇资料组织草稿</option>
+       </select>
+     </label>
+     <label>项目名称<input name="project_name" required placeholder="填写正式建设项目名称"></label>
+     <label>企业/建设单位名称<input name="company_name" required placeholder="单位名称"></label>
+     <label>编制日期<input name="inspection_date" type="date" required></label>
+   </div>
+   <label class="tick"><input type="checkbox" name="hazchem_project_applicable"> 已核实本项目属于AQ 3066—2025第1章适用的危险化学品建设项目（仅专篇模式）</label>
+   <div class="fields two">
+     <label>项目概况<textarea name="project_overview" rows="4" placeholder="建设性质、规模、位置、总图、周边条件等"></textarea></label>
+     <label>工艺/危险源/设备摘要<textarea name="process_description" rows="4" placeholder="主要工艺、物料、设备及危险源"></textarea></label>
+     <label>现场证据和事实<textarea name="site_findings" rows="4" placeholder="照片编号、图纸编号、现场记录"></textarea></label>
+     <label>核实事项与整改建议<textarea name="rectification_notes" rows="4" placeholder="只写建议和待确认事项，避免先下最终结论"></textarea></label>
+   </div>
+   <details id="aqStructured" class="hidden">
+     <summary>AQ 3066—2025 专篇分章节资料输入（17组，可逐章填写）</summary>
+     <p class="hint">各章要求来自AQ 3066—2025第6章；资料缺项将在Word中明确标出。填写内容是现场和设计资料，不由系统捏造。</p>
+     <div id="aqChapterFields" class="chapter-fields"></div>
+   </details>
+   <p class="hint">危化品专篇模式会保留各章内容与缺项状态、附件清单；正式安全设施设计专篇需要由具备相应资质的设计单位编制、签署和提交审查。</p>
+   <div class="actions"><button class="primary" type="submit">预览并导出 Word DOCX</button></div>
+   <div id="documentsResult" aria-live="polite"></div>
+  </form>
+</section>
+</main>
+<footer>本地工程与文书工作台 · 所有判断均为预检辅助 · 缺资料不判合规，禁止自动签发文件。</footer>
+</div>
+</div>
+<div id="modelSettingsModal" class="shell-settings-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modelSettingsTitle">
+  <div class="shell-settings-card">
+    <div class="shell-settings-heading">
+      <h3 id="modelSettingsTitle">模型运行状态</h3>
+      <button id="closeModelSettings" type="button" class="shell-settings-close" aria-label="关闭模型设置">×</button>
+    </div>
+    <p>常用工具无需调用视觉模型。以下为服务器配置状态，不代表已经验证云端连通性。</p>
+    <dl class="shell-status-list"><dt>默认视觉模型</dt><dd id="modelName">—</dd><dt>部署方式</dt><dd id="deploymentMode">—</dd></dl>
+    <p id="modelHelp" role="status">正在读取服务器配置。</p><div id="statusCheckResult" class="status-check-result" role="status" aria-live="polite">尚未完成检测。</div>
+    <div class="shell-settings-actions">
+      <button id="refreshStatus" type="button" class="shell-recheck">重新检测</button>
+      <a class="home-primary" href="/?model=1#inspect">前往拍照分析选择模型 →</a>
+    </div>
+  </div>
+</div>
+<div id="accessModal" class="ehs-dialog-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <div class="ehs-dialog-card access-card">
+    <div class="section-index">站点登录</div><h3 id="accessTitle">输入访问口令</h3>
+    <p>验证成功后，同一标签页内刷新或切换功能无需再次输入。口令仅保留在当前浏览器会话。</p>
+    <form id="accessForm">
+      <label for="accessInput">访问口令</label>
+      <input id="accessInput" type="password" autocomplete="off" placeholder="请输入访问口令" required>
+      <button id="accessSubmit" class="ehs-login-button" type="submit">登录</button>
+      <p id="accessError" class="modal-error" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "inspection_questions_not_legal_conclusions",
+  "provenance": "engineering_prompt_seed_unverified",
+  "checks": [
+    {"id":"G01","scenes":["general"],"topic":"passage_obstruction","question":"Is any door, doorway, passage, emergency egress route, or access area physically obstructed by a bar, beam, hose, cable, stored item, structure, or other object? Describe relative positions. Do not assume the door is an official emergency exit."},
+    {"id":"G02","scenes":["general"],"topic":"trip_fall","question":"Is there a visible open hole, trench, uneven surface, spill, loose object, unprotected edge, or trip or fall hazard?"},
+    {"id":"G03","scenes":["general"],"topic":"warning_sign","question":"Are hazards plainly visible but potentially missing clear warning or isolation? Evaluate the actual camera coverage; do not infer absence outside the frame."},
+    {"id":"G04","scenes":["general"],"topic":"physical_relationship","question":"Look for unusual spatial relationships between people, equipment, doors, moving mechanisms, material, wires, tools and obstacles, including diagonal and partially obscured objects."},
+    {"id":"M01","scenes":["machinery"],"topic":"unguarded_moving_parts","question":"Are accessible rotating or reciprocating shafts, rollers, gears, chains, belts or nip points visibly without effective guarding? Do not infer guard absence on unseen sides."},
+    {"id":"M02","scenes":["machinery"],"topic":"conveyor","question":"For conveyors, inspect drive and tail rollers, belt pinch points, access pathways, and possible material spill or accumulation; state which parts are in frame."},
+    {"id":"M03","scenes":["machinery"],"topic":"equipment_access","question":"Is access to or around moving equipment visibly restricted, unprotected or obstructed? Is there clear evidence of a person entering a danger zone?"},
+    {"id":"E01","scenes":["electrical"],"topic":"open_electrical","question":"Are electrical enclosures open, live parts exposed, temporary cables in passageways, insulation damaged, or electrical equipment visibly obstructed? Cannot confirm energization by image alone."},
+    {"id":"E02","scenes":["electrical"],"topic":"electrical_environment","question":"Are water, vegetation, dust, material storage, or access restrictions visibly present around electrical cabinets or transformers? Do not guess clearances without measurements."},
+    {"id":"E03","scenes":["electrical"],"topic":"earthing_unknown","question":"Can any grounding/bonding conductor be visibly identified? Appearance alone cannot prove electrical continuity or effectiveness. Identify what must be measured."},
+    {"id":"H01","scenes":["height"],"topic":"edge_guard","question":"Is any elevated platform, stair, landing or pit edge visibly lacking guardrails, handrails or covers within the photographed region? Height/spacing require measurements."},
+    {"id":"H02","scenes":["height"],"topic":"safe_access","question":"Are stair treads, ladders, landings or walkways visibly obstructed, damaged, irregular or discontinuous?"},
+    {"id":"F01","scenes":["fire"],"topic":"fire_access","question":"Are fire exits, fire extinguishers, fire-fighting connections or passageways visibly obstructed, damaged or inaccessible?"},
+    {"id":"F02","scenes":["fire"],"topic":"ignition_storage","question":"Are combustible material piles visibly close to ignition or hot work sources, or are emergency fire controls hidden or obstructed? Do not infer materials flammability from appearance alone."},
+    {"id":"S01","scenes":["storage"],"topic":"storage_stability","question":"Is stacked material visibly unstable, overhanging, near walkways, or arranged in a way that can fall or obstruct access?"},
+    {"id":"S02","scenes":["storage"],"topic":"dust_spillage","question":"Is there visible powder or dust accumulation or spillage? Do not assert dust explosibility or exposure limits without material identification or measurements."},
+    {"id":"V01","scenes":["vehicle"],"topic":"vehicle_pedestrian","question":"Are forklift or loader routes visibly intersecting pedestrian routes without separation, or is line of sight obstructed?"},
+    {"id":"P01","scenes":["pressure"],"topic":"pressure_assembly","question":"Are pressure vessels, gas cylinders, hoses or pipe components visibly unsupported, damaged, exposed to impact, or inaccessible? Certification and pressure cannot be determined from photo."}
+  ]
+}
