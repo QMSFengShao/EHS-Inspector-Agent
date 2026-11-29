@@ -46,3 +46,22 @@ workspaces/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Offline visual evaluation private inputs and outputs
+/eval/private_images/
+/eval/runs/
+/eval/ground_truth.json
+/eval/raw_outputs/
+/eval/private*/
+/eval/**/*_review.csv
+/eval/**/*.docx
+/eval/**/*.doc
+/eval/**/*.pdf
+/eval/**/*.jpg
+/eval/**/*.jpeg
+/eval/**/*.png
+/eval/**/*.webp
+/eval/**/*.bmp
+/eval/**/*.tif
+/eval/**/*.tiff
+/eval/**/*.gif
